@@ -1,0 +1,119 @@
+/* Tema minimalista com a fonte ET Book (Tufte). */
+
+@font-face {
+  font-family: "et-book";
+  src: url("et-book/et-book-roman-line-figures/et-book-roman-line-figures.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "et-book";
+  src: url("et-book/et-book-display-italic-old-style-figures/et-book-display-italic-old-style-figures.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --bg: #fbfaf6;
+  --text: #1a1a1a;
+  --muted: #8a8a84;
+}
+
+html {
+  font-size: 20px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: et-book, Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 8rem 1.5rem 6rem;
+}
+
+h1 {
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 0 0 2.5rem;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cv li + li {
+  margin-top: 0.15rem;
+}
+
+.cv span {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.cv span::before {
+  content: " — ";
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #dcdad2;
+  margin: 2.5rem 0 1.2rem;
+}
+
+.links {
+  margin-top: 0;
+  color: var(--muted);
+}
+
+.links li {
+  display: inline;
+  white-space: nowrap;
+}
+
+.links li:not(:last-child)::after {
+  content: " ·";
+}
+
+a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+@media (max-width: 600px) {
+  main {
+    padding-top: 4.5rem;
+  }
+
+  .cv li + li {
+    margin-top: 0.7rem;
+  }
+
+  .cv span {
+    display: block;
+  }
+
+  .cv span::before {
+    content: none;
+  }
+}
