@@ -19,7 +19,8 @@
 :root {
   --bg: #fbfaf6;
   --text: #1a1a1a;
-  --muted: #8a8a84;
+  --muted: #6b6b66;
+  --line: #cfccc2;
 }
 
 html {
@@ -70,7 +71,7 @@ ul {
 
 hr {
   border: 0;
-  border-top: 1px solid #dcdad2;
+  border-top: 1px solid var(--line);
   margin: 2.5rem 0 1.2rem;
 }
 
@@ -90,14 +91,28 @@ hr {
 
 a {
   color: var(--text);
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.15s ease;
 }
 
-a:hover,
+a:hover {
+  text-decoration-color: currentColor;
+}
+
 a:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  text-decoration-thickness: 1px;
+  text-decoration-color: currentColor;
+  outline: 1.5px solid var(--text);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a {
+    transition: none;
+  }
 }
 
 @media (max-width: 600px) {
@@ -115,5 +130,16 @@ a:focus-visible {
 
   .cv span::before {
     content: none;
+  }
+
+  /* Alvos de toque maiores para os links */
+  .links li {
+    display: inline-block;
+    margin-right: 0.35rem;
+  }
+
+  .links a {
+    display: inline-block;
+    padding: 0.55rem 0.1rem;
   }
 }
